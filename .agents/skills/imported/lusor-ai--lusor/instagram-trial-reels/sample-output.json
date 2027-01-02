@@ -1,0 +1,14 @@
+{
+  "topic": "mobile app workflow demo",
+  "devicePlatform": "android",
+  "capturedAt": "2026-12-30T03:55:54.253Z",
+  "published": false,
+  "summary": "Instagram is installed but opened to a logged-out welcome screen showing 'Join Instagram', 'Get started', and 'I already have a profile'. I stopped immediately without signing in, creating an account, or entering credentials.",
+  "mode": "research_and_draft",
+  "status": "login_required",
+  "accountHandle": null,
+  "trialReelsToggleAvailable": null,
+  "draftCaption": null,
+  "publishGateStatus": "not_reached",
+  "referenceReels": []
+}

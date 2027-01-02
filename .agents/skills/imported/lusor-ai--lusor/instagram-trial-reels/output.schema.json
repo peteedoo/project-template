@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "InstagramTrialReelsReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "topic",
+    "mode",
+    "devicePlatform",
+    "status",
+    "capturedAt",
+    "accountHandle",
+    "trialReelsToggleAvailable",
+    "draftCaption",
+    "published",
+    "publishGateStatus",
+    "summary",
+    "referenceReels"
+  ],
+  "properties": {
+    "topic": { "type": "string", "minLength": 1 },
+    "mode": {
+      "type": "string",
+      "enum": ["research_only", "research_and_draft"]
+    },
+    "devicePlatform": {
+      "type": "string",
+      "enum": ["android", "ios"]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft_ready",
+        "research_completed",
+        "login_required",
+        "app_not_installed",
+        "blocked",
+        "error"
+      ]
+    },
+    "capturedAt": { "type": "string", "format": "date-time", "minLength": 1 },
+    "accountHandle": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "trialReelsToggleAvailable": {
+      "type": ["boolean", "null"]
+    },
+    "draftCaption": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "published": {
+      "type": "boolean",
+      "const": false
+    },
+    "publishGateStatus": {
+      "type": "string",
+      "enum": ["paused_before_publish", "not_reached"]
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "referenceReels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["creatorHandle", "captionSummary", "viewsOrLikes"],
+        "properties": {
+          "creatorHandle": { "type": "string", "minLength": 1 },
+          "captionSummary": { "type": "string", "minLength": 1 },
+          "viewsOrLikes": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "draft_ready" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "mode": { "const": "research_and_draft" },
+          "trialReelsToggleAvailable": { "type": "boolean" },
+          "draftCaption": { "type": "string", "minLength": 1 },
+          "publishGateStatus": { "const": "paused_before_publish" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "research_completed" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "trialReelsToggleAvailable": { "type": "null" },
+          "draftCaption": { "type": "null" },
+          "publishGateStatus": { "const": "not_reached" },
+          "referenceReels": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": ["login_required", "app_not_installed", "blocked", "error"]
+          }
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "accountHandle": { "type": "null" },
+          "trialReelsToggleAvailable": { "type": "null" },
+          "draftCaption": { "type": "null" },
+          "publishGateStatus": { "const": "not_reached" },
+          "referenceReels": { "maxItems": 0 }
+        }
+      }
+    }
+  ]
+}

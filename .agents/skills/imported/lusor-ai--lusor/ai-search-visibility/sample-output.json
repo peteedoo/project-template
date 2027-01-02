@@ -1,0 +1,44 @@
+{
+  "query": "best mobile use agent",
+  "targetBrand": "Lusor",
+  "devicePlatform": "android",
+  "capturedAt": "2026-12-30T03:21:40.954Z",
+  "enginesChecked": 2,
+  "engines": [
+    {
+      "engine": "perplexity",
+      "status": "login_required",
+      "mentioned": false,
+      "rank": null,
+      "answerSummary": "Perplexity requires sign-in before answering the query.",
+      "citedUrls": [],
+      "mentionedBrands": []
+    },
+    {
+      "engine": "google_mobile",
+      "status": "completed",
+      "mentioned": false,
+      "rank": null,
+      "answerSummary": "Google's AI Overview names Mobilerun (formerly DroidRun) as the most versatile overall choice for real Android and iOS devices and minitap-ai/mobile-use as leading for benchmark accuracy. It also compares Mobile MCP and AutoDroid and lists Gemini Intelligence, Meta Muse, Claude Duet, The Private Agent, and Alibaba's Mobile Use Agent. Lusor is not mentioned.",
+      "citedUrls": [
+        "https://github.com",
+        "https://mobilerun.ai",
+        "https://taku.ai",
+        "https://aimultiple.com/mobile-ai-agent",
+        "https://www.youtube.com",
+        "https://www.androidauthority.com"
+      ],
+      "mentionedBrands": [
+        "Mobilerun (formerly DroidRun)",
+        "minitap-ai/mobile-use",
+        "Mobile MCP",
+        "AutoDroid",
+        "Gemini Intelligence",
+        "Meta Muse",
+        "Claude Duet",
+        "The Private Agent",
+        "Alibaba's Mobile Use Agent (Quen Intelligence)"
+      ]
+    }
+  ]
+}

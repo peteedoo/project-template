@@ -1,0 +1,22 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-08",
+      "result": "pass",
+      "task": "Search Etsy as a guest for a ceramic mug, check the Filters panel, open a listing, and report its title, shop and price without buying",
+      "platform": "android",
+      "device": "Samsung SM-A166P",
+      "os_version": "Android 15",
+      "app_version": "8.6.0"
+    },
+    {
+      "date": "2027-01-01",
+      "result": "pass",
+      "task": "Verify signed-out Etsy Android search, Filter icon panel, Physical items and Price filter controls, applied filter chips, and listing real price, option selector, and review details without adding to cart or favoriting",
+      "platform": "android",
+      "device": "Samsung SM-S9310",
+      "os_version": "Android 15",
+      "app_version": "8.10.0"
+    }
+  ]
+}

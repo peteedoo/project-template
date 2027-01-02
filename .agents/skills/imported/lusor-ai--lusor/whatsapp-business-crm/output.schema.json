@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WhatsAppBusinessCrmReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "devicePlatform",
+    "replyTone",
+    "status",
+    "capturedAt",
+    "unreadChatsInspected",
+    "messagesSent",
+    "sendGateStatus",
+    "summary",
+    "threads"
+  ],
+  "properties": {
+    "devicePlatform": {
+      "type": "string",
+      "enum": ["android", "ios"]
+    },
+    "replyTone": {
+      "type": "string",
+      "enum": ["concise_helpful", "formal", "friendly"]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "no_unread_chats",
+        "login_required",
+        "app_not_installed",
+        "blocked",
+        "error"
+      ]
+    },
+    "capturedAt": { "type": "string", "format": "date-time", "minLength": 1 },
+    "unreadChatsInspected": { "type": "integer", "minimum": 0 },
+    "messagesSent": {
+      "type": "integer",
+      "const": 0
+    },
+    "sendGateStatus": {
+      "type": "string",
+      "enum": ["awaiting_human_review", "not_reached"]
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "threads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contactName",
+          "unreadCount",
+          "lastCustomerMessage",
+          "intent",
+          "priority",
+          "draftReply",
+          "needsHumanEscalation"
+        ],
+        "properties": {
+          "contactName": { "type": "string", "minLength": 1 },
+          "unreadCount": { "type": "integer", "minimum": 0 },
+          "lastCustomerMessage": { "type": "string", "minLength": 1 },
+          "intent": {
+            "type": "string",
+            "enum": ["pricing", "support", "order_status", "booking", "general"]
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "draftReply": { "type": "string", "minLength": 1 },
+          "needsHumanEscalation": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "completed" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "unreadChatsInspected": { "minimum": 1 },
+          "sendGateStatus": { "const": "awaiting_human_review" },
+          "threads": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "no_unread_chats",
+              "login_required",
+              "app_not_installed",
+              "blocked",
+              "error"
+            ]
+          }
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "unreadChatsInspected": { "const": 0 },
+          "sendGateStatus": { "const": "not_reached" },
+          "threads": { "maxItems": 0 }
+        }
+      }
+    }
+  ]
+}

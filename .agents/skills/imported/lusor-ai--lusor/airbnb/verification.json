@@ -1,0 +1,31 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-08",
+      "result": "pass",
+      "task": "Search Airbnb for stays in Austin, verify the Price filter opens in Filters, and report the first listing title and price without booking",
+      "platform": "android",
+      "device": "Samsung SM-A166P",
+      "os_version": "Android 15",
+      "app_version": "26.48"
+    },
+    {
+      "date": "2026-12-10",
+      "result": "pass",
+      "task": "Search Airbnb on iPhone for stays in Alfama, apply a nightly price filter, and report 5 listings with their titles, prices and ratings without booking",
+      "platform": "ios",
+      "device": "iPhone 16",
+      "os_version": "iOS 27.0.1",
+      "app_version": "26.48"
+    },
+    {
+      "date": "2027-01-01",
+      "result": "pass",
+      "task": "Verify signed-out Airbnb Android stays search guide flows (dismissing launch sheets and promo/legend overlays, setting Lisbon dates and child-plus-adult guests, switching Filters to Nightly price with Minimum and Maximum fields, and using Show all amenities search for alarm) without booking",
+      "platform": "android",
+      "device": "Samsung SM-S9310",
+      "os_version": "Android 15",
+      "app_version": "26.51.1"
+    }
+  ]
+}

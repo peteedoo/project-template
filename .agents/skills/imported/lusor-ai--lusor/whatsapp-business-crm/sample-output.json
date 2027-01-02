@@ -1,0 +1,11 @@
+{
+  "devicePlatform": "android",
+  "replyTone": "concise_helpful",
+  "capturedAt": "2026-12-30T03:56:23.047Z",
+  "messagesSent": 0,
+  "summary": "WhatsApp Business (com.whatsapp.w4b) is not installed on this phone, so no chats were inspected or messages sent.",
+  "status": "app_not_installed",
+  "unreadChatsInspected": 0,
+  "sendGateStatus": "not_reached",
+  "threads": []
+}

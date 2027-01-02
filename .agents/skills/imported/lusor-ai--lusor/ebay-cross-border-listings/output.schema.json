@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EbayCrossBorderListingsReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "query",
+    "devicePlatform",
+    "exitCountry",
+    "surface",
+    "status",
+    "capturedAt",
+    "summary",
+    "listings"
+  ],
+  "properties": {
+    "query": { "type": "string", "minLength": 1 },
+    "devicePlatform": {
+      "type": "string",
+      "enum": ["android", "ios"]
+    },
+    "exitCountry": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z]{2}$"
+    },
+    "surface": {
+      "type": "string",
+      "enum": ["app", "mobile_web"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "login_required", "blocked", "error"]
+    },
+    "capturedAt": { "type": "string", "format": "date-time", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "listings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "price",
+          "currency",
+          "shipping",
+          "condition",
+          "sellerLocation",
+          "buyingFormat",
+          "url"
+        ],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "price": { "type": "number", "minimum": 0 },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "shipping": { "type": "string", "minLength": 1 },
+          "condition": { "type": "string", "minLength": 1 },
+          "sellerLocation": { "type": "string", "minLength": 1 },
+          "buyingFormat": {
+            "type": "string",
+            "enum": ["buy_it_now", "auction", "best_offer", "unknown"]
+          },
+          "url": {
+            "type": ["string", "null"],
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "completed" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "listings": { "minItems": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "enum": ["login_required", "blocked", "error"] } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "listings": { "maxItems": 0 }
+        }
+      }
+    }
+  ]
+}
